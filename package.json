@@ -1,8 +1,8 @@
 {
-  "name": "legado-fish-vscode",
-  "displayName": "legado阅读摸鱼",
+  "name": "legado-fish-vscode-dev",
+  "displayName": "legado阅读摸鱼 (dev)",
   "description": "配合阅读app vscode摸鱼插件,用下方的控制台看小说",
-  "version": "0.1.1",
+  "version": "0.1.7",
   "publisher": "keeganhu",
   "engines": {
     "vscode": "^1.85.0"
@@ -34,11 +34,11 @@
   "contributes": {
     "commands": [
       {
-        "command": "legado-fish-vscode.helloWorld",
+        "command": "legado-fish-dev.helloWorld",
         "title": "Hello World"
       },
       {
-        "command": "legado-fish.refreshEntry",
+        "command": "legado-fish-dev.refreshEntry",
         "title": "Refresh",
         "icon": {
           "light": "resources/light/refresh.svg",
@@ -46,37 +46,37 @@
         }
       },
       {
-        "command": "legado-fish.showText",
+        "command": "legado-fish-dev.showText",
         "title": "showText"
       }
     ],
     "viewsContainers": {
       "activitybar": [
         {
-          "id": "legado-fish-reader",
-          "title": "legado-reader",
+          "id": "legado-fish-reader-dev",
+          "title": "legado-reader-dev",
           "icon": "resources/legado-fish-vscode.svg"
         }
       ],
       "panel": [
         {
-          "id": "legado-panel",
-          "title": "legado-reader",
-          "webview": "legado-panel-webview",
+          "id": "legado-panel-dev",
+          "title": "legado-reader-dev",
+          "webview": "legado-panel-webview-dev",
           "icon": "resources/legado-fish-vscode.svg"
         }
       ]
     },
     "views": {
-      "legado-fish-reader": [
+      "legado-fish-reader-dev": [
         {
-          "id": "legado-fish",
+          "id": "legado-fish-dev",
           "name": "booklist"
         }
       ],
-      "legado-panel": [
+      "legado-panel-dev": [
         {
-          "id": "legado-panel-webview",
+          "id": "legado-panel-webview-dev",
           "type": "webview",
           "name": "booklist"
         }
@@ -85,17 +85,17 @@
     "menus": {
       "view/title": [
         {
-          "command": "legado-fish.refreshEntry",
-          "when": "view == legado-fish",
+          "command": "legado-fish-dev.refreshEntry",
+          "when": "view == legado-fish-dev",
           "group": "navigation"
         }
       ]
     },
     "configuration": {
-      "title": "legado-fish-vscode",
+      "title": "legado-fish-vscode-dev",
       "type": "object",
       "properties": {
-        "legado-fish-vscode.webServeUrl": {
+        "legado-fish-dev.webServeUrl": {
           "type": "string",
           "default": "http://127.0.0.1:1122",
           "description": "阅读APP的WEB服务访问地址"
